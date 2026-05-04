@@ -1,0 +1,16 @@
+# dotnet
+**/bin/
+**/obj/
+*.db
+*.db-shm
+*.db-wal
+
+# node
+node_modules/
+dist/
+.vite/
+
+# editor
+.vscode/
+.idea/
+.DS_Store

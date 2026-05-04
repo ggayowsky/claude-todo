@@ -1,0 +1,65 @@
+@host = http://localhost:5080
+@token = paste-token-here
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "user@example.com", "password": "Password123!" }
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "user@example.com", "password": "Password123!" }
+
+### List tasks
+GET {{host}}/api/tasks?page=1&pageSize=20&status=Uncomplete&sortBy=DueDate&sortDir=Asc
+Authorization: Bearer {{token}}
+
+### Search tasks
+GET {{host}}/api/tasks?search=groceries
+Authorization: Bearer {{token}}
+
+### Filter by tags
+GET {{host}}/api/tasks?tags=work&tags=urgent
+Authorization: Bearer {{token}}
+
+### Create task
+POST {{host}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Buy groceries",
+  "description": "Milk, bread, eggs",
+  "dueDate": "2026-05-15T17:00:00Z",
+  "tags": ["home", "shopping"]
+}
+
+### Update task
+PUT {{host}}/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Buy groceries (updated)",
+  "description": "Milk, bread, eggs, butter",
+  "dueDate": "2026-05-16T17:00:00Z",
+  "tags": ["home"]
+}
+
+### Toggle complete
+PATCH {{host}}/api/tasks/1/complete
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "isComplete": true }
+
+### Delete task
+DELETE {{host}}/api/tasks/1
+Authorization: Bearer {{token}}
+
+### List tags (paginated)
+GET {{host}}/api/tags?page=1&pageSize=20&search=ho
+Authorization: Bearer {{token}}
